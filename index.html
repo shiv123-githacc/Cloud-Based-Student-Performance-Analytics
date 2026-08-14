@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EduAnalytics</div>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#addStudent">Add Student</a>
+        <a href="#students">Students</a>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- Dashboard -->
+
+    <section id="dashboard">
+
+        <h1>Student Performance Analytics</h1>
+
+        <p class="subtitle">
+            Cloud-based academic performance monitoring dashboard
+        </p>
+
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Performance</h3>
+                <p id="averagePerformance">0%</p>
+            </div>
+
+            <div class="card">
+                <h3>Excellent Students</h3>
+                <p id="excellentStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>At Risk</h3>
+                <p id="riskStudents">0</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Add Student -->
+
+    <section id="addStudent" class="form-section">
+
+        <h2>Add Student</h2>
+
+        <form id="studentForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Student Name"
+                required
+            >
+
+            <input
+                type="text"
+                id="roll"
+                placeholder="Roll Number"
+                required
+            >
+
+            <input
+                type="text"
+                id="department"
+                placeholder="Department"
+                required
+            >
+
+            <input
+                type="number"
+                id="marks"
+                placeholder="Marks (%)"
+                min="0"
+                max="100"
+                required
+            >
+
+            <input
+                type="number"
+                id="attendance"
+                placeholder="Attendance (%)"
+                min="0"
+                max="100"
+                required
+            >
+
+            <input
+                type="number"
+                id="assignment"
+                placeholder="Assignment (%)"
+                min="0"
+                max="100"
+                required
+            >
+
+            <button type="submit">
+                Add Student
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Analytics -->
+
+    <section class="analytics">
+
+        <h2>Performance Analytics</h2>
+
+        <div class="chart-container">
+
+            <canvas id="performanceChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- Student Records -->
+
+    <section id="students">
+
+        <h2>Student Records</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search by student name..."
+        >
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll No</th>
+                        <th>Department</th>
+                        <th>Marks</th>
+                        <th>Attendance</th>
+                        <th>Assignment</th>
+                        <th>Performance</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 EduAnalytics | Student Performance Analytics
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
